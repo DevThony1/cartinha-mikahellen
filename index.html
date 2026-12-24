@@ -205,30 +205,47 @@
     <p class="footer-note">Feito com carinho para a Mikahellen.</p>
   </main>
 
-      <script>
-    const foto = {
-      src: "IMG-20261101-WA0005.jpg",
-      legenda: "EU AMO VOCÊ"
-    };
+        <script>
+    const fotos = [
+      { src: "IMG-20260918-WA0027(1).jpg", legenda: "Nosso momento favorito." },
+      { src: "IMG-20260918-WA0032.jpg", legenda: "Mais um capítulo com você." }
+    ];
 
+    let idx = 0;
     const imgEl = document.getElementById("slideImg");
     const capEl = document.getElementById("slideCaption");
     const cntEl = document.getElementById("counter");
     const prevBtn = document.getElementById("prevBtn");
     const nextBtn = document.getElementById("nextBtn");
 
-    if (prevBtn) prevBtn.style.display = "none";
-    if (nextBtn) nextBtn.style.display = "none";
-    if (cntEl) cntEl.textContent = "1 / 1";
+    if (prevBtn) prevBtn.style.display = "";
+    if (nextBtn) nextBtn.style.display = "";
 
     imgEl.addEventListener("error", () => {
-      capEl.textContent = `Imagem não encontrada: "${foto.src}". Confere se o arquivo está na raiz do repositório.`;
+      capEl.textContent = `Imagem não encontrada: "${fotos[idx].src}". Confere se o arquivo está na raiz do repositório.`;
     });
 
-    capEl.textContent = foto.legenda;
-    imgEl.alt = foto.legenda;
-    imgEl.src = `${foto.src}?v=${Date.now()}`;
+    function render() {
+      const atual = fotos[idx];
+      capEl.textContent = atual.legenda;
+      cntEl.textContent = `${idx + 1} / ${fotos.length}`;
+      imgEl.alt = atual.legenda;
+      imgEl.src = `${encodeURIComponent(atual.src)}?v=${Date.now()}`;
+    }
+
+    prevBtn?.addEventListener("click", () => {
+      idx = (idx - 1 + fotos.length) % fotos.length;
+      render();
+    });
+
+    nextBtn?.addEventListener("click", () => {
+      idx = (idx + 1) % fotos.length;
+      render();
+    });
+
+    render();
   </script>
+
 
 
 </body>
