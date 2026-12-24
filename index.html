@@ -205,45 +205,31 @@
     <p class="footer-note">Feito com carinho para a Mikahellen.</p>
   </main>
 
-    <script>
-    const fotos = [
-      { src: "foto1.jpg", legenda: "Sol, praia e caretas com você." },
-      { src: "foto2.jpg", legenda: "Modo atitude ativado." },
-      { src: "foto3.webp", legenda: "Feliz aniversário, meu amor!" },
-      { src: "foto4.jpg", legenda: "Registrando o brilho do dia." },
-      { src: "foto5.jpg", legenda: "Parceria em qualquer rolê." },
-      { src: "foto6.jpg", legenda: "De mãos dadas, sempre." }
-    ];
+      <script>
+    const foto = {
+      src: "IMG-20261101-WA0005.jpg",
+      legenda: "EU AMO VOCÊ"
+    };
 
-    let idx = 0;
     const imgEl = document.getElementById("slideImg");
     const capEl = document.getElementById("slideCaption");
     const cntEl = document.getElementById("counter");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+
+    if (prevBtn) prevBtn.style.display = "none";
+    if (nextBtn) nextBtn.style.display = "none";
+    if (cntEl) cntEl.textContent = "1 / 1";
 
     imgEl.addEventListener("error", () => {
-      capEl.textContent = `Imagem não encontrada: "${fotos[idx].src}". Confere o nome na raiz do repositório.`;
+      capEl.textContent = `Imagem não encontrada: "${foto.src}". Confere se o arquivo está na raiz do repositório.`;
     });
 
-    function render() {
-      const atual = fotos[idx];
-      capEl.textContent = atual.legenda;
-      cntEl.textContent = `${idx + 1} / ${fotos.length}`;
-      imgEl.alt = atual.legenda;
-      imgEl.src = `${atual.src}?v=${Date.now()}`;
-    }
-
-    document.getElementById("prevBtn").addEventListener("click", () => {
-      idx = (idx - 1 + fotos.length) % fotos.length;
-      render();
-    });
-
-    document.getElementById("nextBtn").addEventListener("click", () => {
-      idx = (idx + 1) % fotos.length;
-      render();
-    });
-
-    render();
+    capEl.textContent = foto.legenda;
+    imgEl.alt = foto.legenda;
+    imgEl.src = `${foto.src}?v=${Date.now()}`;
   </script>
+
 
 </body>
 </html>
