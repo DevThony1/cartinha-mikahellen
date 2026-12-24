@@ -205,7 +205,7 @@
     <p class="footer-note">Feito com carinho para a Mikahellen.</p>
   </main>
 
-  <script>
+    <script>
     const fotos = [
       { src: "foto1.jpg", legenda: "Sol, praia e caretas com você." },
       { src: "foto2.jpg", legenda: "Modo atitude ativado." },
@@ -220,10 +220,16 @@
     const capEl = document.getElementById("slideCaption");
     const cntEl = document.getElementById("counter");
 
+    imgEl.addEventListener("error", () => {
+      capEl.textContent = `Imagem não encontrada: "${fotos[idx].src}". Confere o nome na raiz do repositório.`;
+    });
+
     function render() {
-      imgEl.src = fotos[idx].src;
-      capEl.textContent = fotos[idx].legenda;
+      const atual = fotos[idx];
+      capEl.textContent = atual.legenda;
       cntEl.textContent = `${idx + 1} / ${fotos.length}`;
+      imgEl.alt = atual.legenda;
+      imgEl.src = `${atual.src}?v=${Date.now()}`;
     }
 
     document.getElementById("prevBtn").addEventListener("click", () => {
@@ -235,6 +241,9 @@
       idx = (idx + 1) % fotos.length;
       render();
     });
+
+    render();
   </script>
+
 </body>
 </html>
